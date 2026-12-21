@@ -1,50 +1,57 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}تجربه کاری من{% endblock %}
+{% block title %}تجربه کاری | شادی مرندی{% endblock %}
+
+{% block meta_description %}سابقه‌ی کاری شادی مرندی، کارشناس نرم‌افزار و توسعه‌دهنده Django: نگهداری سامانه‌های سازمانی، مدیریت پایگاه‌داده‌ی SQL Server و توسعه‌ی سرویس‌های داخلی.{% endblock %}
 
 {% block body %}
 
-<section class="page-container narrow">
+<section class="page-container narrow" aria-labelledby="experience-title">
 
     <div class="page-header">
-        <h1>تجربه کاری</h1>
+        <h1 id="experience-title">تجربه کاری</h1>
         <p>سابقه فعالیت حرفه‌ای من در حوزه توسعه نرم‌افزار و سیستم‌های تحت وب</p>
     </div>
 
     <div class="timeline">
 
         <div class="timeline-item">
-            <div class="timeline-dot"></div>
+            <div class="timeline-dot" aria-hidden="true"></div>
 
-            <div class="card experience-card">
+            <article class="card experience-card">
 
                 <div class="card-header">
                     <div>
                         <h2>کارشناس نرم‌افزار</h2>
                         <h3>شرکت آزمایشگاه فنی و مکانیک خاک</h3>
                     </div>
-                    <div class="date">آذر ۱۴۰۰ — تاکنون</div>
+                    <time class="date" datetime="2021-12">آذر ۱۴۰۰ — تاکنون</time>
                 </div>
 
-                <div class="location">📍 تهران</div>
+                <div class="location"><span aria-hidden="true">📍</span> تهران</div>
 
                 <p>
-                    به عنوان کارشناس نرم‌افزار، مسئول نگهداری و پشتیبانی سامانه‌های
-                    سازمانی، مدیریت و نگهداری پایگاه‌های داده، پایش و مدیریت
-                    سرورها، رفع مشکلات فنی و پشتیبانی از کاربران هستم.
-                    همچنین در توسعه و بهبود برخی از سرویس‌ها و فرآیندهای
-                    نرم‌افزاری مشارکت دارم.
+                    مسئول نگهداری و پشتیبانی سامانه‌های سازمانی، مدیریت پایگاه‌داده
+                    و پایش سرورها هستم و در کنار آن، سرویس‌های داخلی را با Django
+                    توسعه می‌دهم.
                 </p>
 
-                <div class="skills">
-                    <span>SQL Server</span>
-                    <span>Django</span>
-                    <span>Django REST</span>
-                    <span>Git/GitHub</span>
-                </div>
+                <ul class="experience-list">
+                    <li>توسعه سامانه‌ی مدیریت IT واحد (دارایی‌ها، قراردادها، نرم‌افزارها، لایسنس‌ها و گزارش‌ها) با کنترل دسترسی بر اساس نقش</li>
+                    <li>مدیریت و نگهداری پایگاه‌داده‌ی SQL Server</li>
+                    <li>پایش و مدیریت سرورها و رفع مشکلات فنی</li>
+                    <li>پشتیبانی فنی کاربران و بهبود فرآیندهای نرم‌افزاری</li>
+                </ul>
 
-            </div>
+                <ul class="skills">
+                    <li>Python</li>
+                    <li>Django</li>
+                    <li>SQL Server</li>
+                    <li>Git / GitHub</li>
+                </ul>
+
+            </article>
         </div>
 
     </div>

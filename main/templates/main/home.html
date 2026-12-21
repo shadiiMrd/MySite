@@ -1,96 +1,187 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}خانه | رزومه من{% endblock %}
+{% block title %}شادی مرندی | توسعه‌دهنده بک‌اند Django{% endblock %}
+
+{% block meta_description %}شادی مرندی، توسعه‌دهنده بک‌اند Django؛ طراحی و ساخت سیستم‌های مدیریتی تحت وب با کنترل دسترسی، گزارش‌گیری و پایگاه‌داده‌ی SQL Server. نمونه‌کارها و رزومه.{% endblock %}
+
+{% block head_extra %}
+    {% with site="https://shadimrd.pythonanywhere.com" %}
+    <link rel="canonical" href="{{ site }}/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:site_name" content="شادی مرندی">
+    <meta property="og:title" content="شادی مرندی | توسعه‌دهنده بک‌اند Django">
+    <meta property="og:description" content="سیستم‌های مدیریتی تحت وب با Django؛ نمونه‌کارها و رزومه.">
+    <meta property="og:url" content="{{ site }}/">
+    <meta property="og:image" content="{{ site }}{% static 'main/og-image.jpg' %}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "شادی مرندی",
+      "alternateName": "Shadi Marandi",
+      "jobTitle": "توسعه‌دهنده بک‌اند Django",
+      "url": "{{ site }}/",
+      "image": "{{ site }}{% static 'main/profile.jpeg' %}",
+      "sameAs": [
+        "https://github.com/shadiimrd",
+        "https://www.linkedin.com/in/shadi-marandi-2b971642a"
+      ],
+      "knowsAbout": ["Django", "Python", "SQL Server", "Backend Development", "Database Design"]
+    }
+    </script>
+    {% endwith %}
+{% endblock %}
 
 {% block body %}
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
         <div class="hero-container">
+
+            <div class="hero-text">
+                <h1 id="hero-title">
+                    شادی مرندی
+                    <span class="hero-role">توسعه‌دهنده بک‌اند Django</span>
+                </h1>
+                <span class="hero-eyebrow">Django Backend Developer</span>
+
+                <p class="hero-lead">
+                    سیستم‌های مدیریتی تحت وب می‌سازم؛ نرم‌افزارهایی که کارهای دستی و
+                    فایل‌های پراکنده را به فرآیندی منظم، امن و قابل پیگیری تبدیل می‌کنند.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">مشاهده پروژه‌ها</a>
+                    <a href="{% static 'main/Resume.pdf' %}" class="btn btn-ghost" target="_blank"
+                       rel="noopener noreferrer">دانلود رزومه (PDF)</a>
+                </div>
+
+                <div class="hero-links">
+                    <a href="https://github.com/shadiimrd" target="_blank" rel="me noopener noreferrer">گیت‌هاب</a>
+                    <a href="https://www.linkedin.com/in/shadi-marandi-2b971642a" target="_blank"
+                       rel="me noopener noreferrer">لینکدین</a>
+                    <a href="{% url 'contact:info' %}">تماس با من</a>
+                </div>
+            </div>
 
             <div class="hero-image">
                 <div class="image-frame">
-                    <img src="{% static 'main/profile.jpeg' %}" alt="تصویر شادی مرندی">
+                    <img src="{% static 'main/profile.jpeg' %}"
+                         alt="شادی مرندی، توسعه‌دهنده بک‌اند Django"
+                         width="400" height="400"
+                         fetchpriority="high" decoding="async">
                 </div>
-
-                <div class="hero-text">
-                    <h1>شادی مرندی</h1>
-                    <h2>توسعه‌دهنده بک‌اند | Django</h2>
-
-                    <p>
-                        طراحی و توسعه وب سایت
-                        با Django
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">مشاهده پروژه‌ها</a>
-                        <a href="{% static 'main/Resume.pdf' %}" class="btn btn-ghost" target="_blank"
-                           rel="noopener noreferrer">دانلود رزومه</a>
-                    </div>
-
-                    <div class="hero-links">
-                        <a href="https://github.com/shadiimrd" target="_blank" rel="noopener noreferrer">گیت‌هاب</a>
-                        <a href="https://www.linkedin.com/in/shadi-marandi-2b971642a" target="_blank"
-                           rel="noopener noreferrer">لینکدین</a>
-                        <a href="{% url 'contact:info' %}">تماس با من</a>
-                    </div>
-                </div>
-
             </div>
-    </section>
 
-    <!-- TRUST -->
-    <section class="trust" aria-label="خلاصه مهارت‌ها">
-        <div class="trust-item"><strong>+۵ سال</strong><span>سابقه کار نرم‌افزار</span></div>
-        <div class="trust-item"><strong>Django</strong><span>و Django REST</span></div>
-        <div class="trust-item"><strong>SQL Server</strong><span>و PostgreSQL</span></div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section">
-        <h2>درباره من</h2>
-        <p>
-            کارشناس نرم‌افزار با سابقه‌ی کار از سال ۱۴۰۰ در حوزه‌ی نگهداری
-            سامانه‌های سازمانی و مدیریت پایگاه داده. در کنار کار، با Django و
-            Django REST چندین پروژه‌ی شخصی ساخته‌ام و به یادگیری و بهبود
-            مهارت‌هایم ادامه می‌دهم.
-        </p>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section">
-        <h2>مهارت‌ها</h2>
-        <div class="skills">
-            <span>Django</span>
-            <span>Django REST</span>
-            <span>Python</span>
-            <span>SQL Server</span>
-            <span>Git / GitHub</span>
-            <span>HTML / CSS</span>
-            <span>Celery</span>
         </div>
     </section>
 
+    <!-- TRUST -->
+    <section class="trust" aria-label="خلاصه تخصص">
+        <ul class="trust-list">
+            <li class="trust-item"><strong>+۵ سال</strong><span>تجربه در توسعه نرم‌افزار</span></li>
+            <li class="trust-item"><strong>Django</strong><span>بک‌اند و منطق کسب‌وکار</span></li>
+            <li class="trust-item"><strong>SQL Server</strong><span>طراحی پایگاه‌داده</span></li>
+            <li class="trust-item"><strong>{{ projects|length }}</strong><span>پروژه‌ی نمونه</span></li>
+        </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title">درباره من</h2>
+        <div class="about-body">
+            <p>
+                توسعه‌دهنده بک‌اند Django هستم و سیستم‌های مدیریتی تحت وب می‌سازم؛
+                نرم‌افزارهایی که کارهای دستی و فایل‌های پراکنده را به فرآیندی منظم،
+                امن و قابل پیگیری تبدیل می‌کنند.
+            </p>
+            <p>
+                تمرکز من روی طراحی پایگاه‌داده، منطق کسب‌وکار، مدیریت نقش‌ها و سطح
+                دسترسی کاربران و نوشتن کد بک‌اند تمیز و قابل نگهداری است. سیستم‌ها را
+                با رابط کاربری تمیز و کاربردی تحویل می‌دهم تا کاربر از همان روز اول
+                راحت با آن‌ها کار کند.
+            </p>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services" aria-labelledby="services-title">
+        <h2 class="section-title" id="services-title">در چه مواردی می‌توانم کمک کنم</h2>
+        <div class="services">
+            <article class="service-card">
+                <span class="service-num" aria-hidden="true">۰۱</span>
+                <h3>سیستم‌های مدیریت و پیگیری</h3>
+                <p>دارایی، درخواست، سفارش و رزرو؛ با گزارش‌گیری و فیلتر.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-num" aria-hidden="true">۰۲</span>
+                <h3>داشبورد و کنترل دسترسی</h3>
+                <p>نقش‌ها و سطح دسترسی جداگانه برای هر گروه کاربری.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-num" aria-hidden="true">۰۳</span>
+                <h3>سیستم‌های فرآیندی</h3>
+                <p>گردش کار و ارجاع بین کاربران، با وضعیت‌های مشخص.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-num" aria-hidden="true">۰۴</span>
+                <h3>توسعه بک‌اند با Django</h3>
+                <p>احراز هویت امن و کد قابل نگهداری.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+<section class="section" id="skills" aria-labelledby="skills-title">
+    <h2 class="section-title" id="skills-title">مهارت‌ها</h2>
+    <div class="skills-groups">
+        {% for category in skill_categories %}
+            {% if category.skills.all %}
+                <div class="skills-group">
+                    <h3>{{ category.title }}</h3>
+                    <ul class="skills">
+                        {% for skill in category.skills.all %}
+                            <li>{{ skill.name }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
     <!-- PROJECTS -->
-    <section class="section" id="projects">
-        <h2>پروژه‌ها</h2>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">پروژه‌ها</h2>
 
         <div class="grid-auto">
             {% for project in projects %}
                 <a href="{% url 'project:detail' project.id %}" class="card-link">
-                    <div class="card">
+                    <article class="card">
                         <h3>{{ project.name }}</h3>
                         <p>{{ project.short_description }}</p>
-                    </div>
+                        <span class="card-more">مشاهده جزئیات</span>
+                    </article>
                 </a>
             {% empty %}
-                <div class="empty-state" style="grid-column: 1 / -1;">
-                    <div class="empty-icon">💻</div>
+                <div class="empty-state">
+                    <div class="empty-icon" aria-hidden="true">💻</div>
                     <p>به‌زودی پروژه‌ها اینجا اضافه می‌شوند.</p>
                 </div>
             {% endfor %}
         </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">برای پروژه‌های آزاد و مشارکتی در دسترسم</h2>
+        <p>اگر سیستمی در ذهن دارید که باید منظم و قابل پیگیری شود، پیام بدهید.</p>
+        <a href="{% url 'contact:info' %}" class="btn btn-primary">تماس با من</a>
     </section>
 
 {% endblock %}
